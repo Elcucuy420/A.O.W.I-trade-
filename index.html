@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>A.O.W.I — Classic HUD • MTF v3</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#071018"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="top">
+  <div class="brand">🤖 <b>A.O.W.I</b> IH<span>UD — Stable</span></div>
+  <div class="right">
+    <button id="update" class="ghost">Update prediction</button>
+    <span id="state" class="mut">Ready</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="bar">
+    <label class="file"><input id="files" type="file" accept="image/*" multiple> Screenshots (M5, M15, H1, H4)</label>
+    <select id="posture">
+      <option value="std">Classic+</option>
+      <option value="aggr">Aggressive</option>
+      <option value="safe">Conservative</option>
+    </select>
+    <button id="analyze">Analyze</button>
+  </section>
+
+  <section class="grid">
+    <div class="left">
+      <div class="panel">
+        <div class="h">Detected snapshots</div>
+        <table id="det" class="det"></table>
+        <div class="h small">Logs</div>
+        <pre id="log" class="log"></pre>
+      </div>
+    </div>
+    <div class="right">
+      <div id="tickets" class="tickets"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="engine.js?v=3"></script>
+</body>
+</html>
